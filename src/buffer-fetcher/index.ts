@@ -13,7 +13,7 @@ export class BufferFetcher {
   pauseBetweenRetriesMs: number;
   failAfterRetryCount: BufferFetcherInput['failAfterRetryCount'];
   cacheManager?: CacheManagerBase;
-  
+
   constructor({
     batchSize = 10,
     pauseBetweenBatchesMs = 1000,
@@ -37,42 +37,45 @@ export class BufferFetcher {
     this.failAfterRetryCount = failAfterRetryCount;
     this.pauseBetweenRetriesMs = pauseBetweenRetriesMs;
   }
-  
+
   private shouldRetryOnEmptyForUrl(url: string): boolean {
     // Extract date from URL
     // URL format: https://datafeed.dukascopy.com/datafeed/EURUSD/YYYY/MM/DD/...
     const urlParts = url.split('/');
     const yearIndex = urlParts.findIndex(part => /^\d{4}$/.test(part));
-    
+
     if (yearIndex === -1 || yearIndex + 2 >= urlParts.length) {
       return false; // Can't determine date from URL
     }
-    
+
     const year = parseInt(urlParts[yearIndex], 10);
     const month = parseInt(urlParts[yearIndex + 1], 10) - 1; // JS months are 0-indexed
     const day = parseInt(urlParts[yearIndex + 2], 10);
-    
+
     // Create a UTC date
     const date = new Date(Date.UTC(year, month, day));
     const dayOfWeek = date.getUTCDay(); // 0 = Sunday, 6 = Saturday
     const hours = date.getUTCHours();
-    
+
     // Don't retry on empty if:
     // - Saturday (6)
     // - Sunday (0) before 21:00 UTC
     // - Friday (5) after 23:00 UTC
-    if (dayOfWeek === 6) { // Saturday
+    if (dayOfWeek === 6) {
+      // Saturday
       return false;
     }
-    
-    if (dayOfWeek === 0 && hours < 21) { // Sunday before 21:00 UTC
+
+    if (dayOfWeek === 0 && hours < 21) {
+      // Sunday before 21:00 UTC
       return false;
     }
-    
-    if (dayOfWeek === 5 && hours >= 23) { // Friday from 23:00 UTC onwards
+
+    if (dayOfWeek === 5 && hours >= 23) {
+      // Friday from 23:00 UTC onwards
       return false;
     }
-    
+
     return true;
   }
 
@@ -198,12 +201,10 @@ export class BufferFetcher {
     if (shouldUseRegularRetry || shouldRetryOnEmpty) {
       let regularRetries = 0;
       let emptyRetries = 0;
-      let isTrySuccess = false;
       let errorMsg = '';
       let failureDate: Date | null = null;
 
       while (true) {
-        const isLastRegularRetry = regularRetries === this.retryCount;
         let isCallSuccess = true;
         let isStatusOk = false;
         let isResponseWithData = false;
@@ -222,7 +223,6 @@ export class BufferFetcher {
 
         // If call was successful and we got a response with data, we're done
         if (isCallSuccess && isStatusOk && isResponseWithData) {
-          isTrySuccess = true;
           break;
         }
 
@@ -236,7 +236,6 @@ export class BufferFetcher {
             continue;
           } else {
             // Exhausted retries on empty, but don't fail - proceed with empty response
-            isTrySuccess = true;
             break;
           }
         }
@@ -261,12 +260,18 @@ export class BufferFetcher {
                 const year = urlParts[yearIndex];
                 const month = urlParts[yearIndex + 1];
                 const day = urlParts[yearIndex + 2];
-                const hour = urlParts[yearIndex + 3] ? urlParts[yearIndex + 3].replace('h_ticks.bi5', '') : '00';
+                const hour = urlParts[yearIndex + 3]
+                  ? urlParts[yearIndex + 3].replace('h_ticks.bi5', '')
+                  : '00';
                 dateTimeInfo = `Date: ${year}-${month}-${day} Hour: ${hour}:00 UTC`;
               }
 
-              const failureTime = failureDate ? failureDate.toISOString() : new Date().toISOString();
-              const errorDetails = `${errorMsg || 'Unknown error'}. ${dateTimeInfo}. Failed at: ${failureTime}`;
+              const failureTime = failureDate
+                ? failureDate.toISOString()
+                : new Date().toISOString();
+              const errorDetails = `${
+                errorMsg || 'Unknown error'
+              }. ${dateTimeInfo}. Failed at: ${failureTime}`;
 
               throw Error(errorDetails);
             } else {
@@ -284,7 +289,7 @@ export class BufferFetcher {
     }
 
     return response.status === 200
-    ? Buffer.from(await response.arrayBuffer())
-    : Buffer.from('', 'utf8');
+      ? Buffer.from(await response.arrayBuffer())
+      : Buffer.from('', 'utf8');
   }
 }

@@ -81,10 +81,10 @@ export const schema: InputSchema<Config> = {
     default: defaultConfig.retryCount
   } as RuleNumber,
   retriesOnEmpty: {
-  type: 'number',
-  integer: true,
-  optional: true,
-  default: defaultConfig.retriesOnEmpty
+    type: 'number',
+    integer: true,
+    optional: true,
+    default: defaultConfig.retriesOnEmpty
   } as RuleNumber,
   failAfterRetryCount: {
     type: 'boolean',

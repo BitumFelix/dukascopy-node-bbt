@@ -50,8 +50,12 @@ const commanderSchema = program
   .option('-tz, --time-zone <value>', 'Timezone', '')
   .option('-r, --retries <value>', 'Number of retries for a failed artifact download', Number, 0)
   .option('-rp, --retry-pause <value>', 'Pause between retries in milliseconds', Number, 500)
-  .option('-roe, --retries-on-empty <value>', 
-  'Number of retries for requests which were successful but returned empty (0 Bytes) responses. Only applies to requests for days which are not Saturday, Sunday, or Friday after 20:00 GMT', Number, 0)  
+  .option(
+    '-roe, --retries-on-empty <value>',
+    'Number of retries for requests which were successful but returned empty (0 Bytes) responses. Only applies to requests for days which are not Saturday, Sunday, or Friday after 20:00 GMT',
+    Number,
+    0
+  )
   .option(
     '-fr, --no-fail-after-retries',
     'A flag indicating whether the process should fail after all retries have been exhausted. If `retries` is `0` this parameter will be ignored'

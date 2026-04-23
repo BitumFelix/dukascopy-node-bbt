@@ -1,5 +1,5 @@
 {
-  "name": "dukascopy-node",
+  "name": "dukascopy-node-bbt",
   "version": "1.46.4",
   "description": "Node.js library for downloading historical market tick data for for Crypto, Stocks, ETFs, CFDs, Forex",
   "main": "dist/index.js",
@@ -10,7 +10,7 @@
   ],
   "bin": {
     "dukascopy-cli": "./dist/cli/index.js",
-    "dukascopy-node": "./dist/cli/index.js"
+    "dukascopy-node-bbt": "./dist/cli/index.js"
   },
   "scripts": {
     "build": "rm -rf dist && tsup-node src/index.ts src/cli/index.ts --format esm,cjs --dts --legacy-output",
