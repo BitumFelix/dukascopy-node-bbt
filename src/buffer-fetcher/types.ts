@@ -14,7 +14,7 @@ export interface BufferFetcherInput {
   fetcherFn?: (url: string) => Promise<Buffer>;
   cacheManager?: CacheManagerBase;
   retryCount?: number;
-  retryOnEmpty?: boolean;
+  retriesOnEmpty?: number;
   failAfterRetryCount?: boolean;
   pauseBetweenRetriesMs?: number;
 }

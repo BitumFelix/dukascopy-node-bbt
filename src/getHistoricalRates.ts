@@ -66,7 +66,7 @@ export async function getHistoricalRates(config: Config): Promise<Output> {
     cacheFolderPath,
     retryCount,
     pauseBetweenRetriesMs,
-    retryOnEmpty
+    retriesOnEmpty
   } = input;
 
   const [startDate, endDate] = normaliseDates({
@@ -105,7 +105,7 @@ export async function getHistoricalRates(config: Config): Promise<Output> {
     retryCount,
     pauseBetweenRetriesMs,
     onItemFetch,
-    retryOnEmpty
+    retriesOnEmpty
   });
 
   const bufferredData = await bufferFetcher.fetch(urls);

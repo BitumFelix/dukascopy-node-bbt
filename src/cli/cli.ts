@@ -51,7 +51,7 @@ export async function run(argv: NodeJS.Process['argv']) {
     inline,
     retryCount,
     failAfterRetryCount,
-    retryOnEmpty,
+    retriesOnEmpty,
     pauseBetweenRetriesMs,
     fileName: customFileName,
     dateFormat,
@@ -171,7 +171,7 @@ export async function run(argv: NodeJS.Process['argv']) {
         pauseBetweenBatchesMs,
         cacheManager: useCache ? new CacheManager({ cacheFolderPath }) : undefined,
         retryCount,
-        retryOnEmpty,
+        retriesOnEmpty,
         failAfterRetryCount,
         pauseBetweenRetriesMs,
         onItemFetch: (url, buffer, isCacheHit): void => {

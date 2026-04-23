@@ -80,11 +80,12 @@ export const schema: InputSchema<Config> = {
     optional: true,
     default: defaultConfig.retryCount
   } as RuleNumber,
-  retryOnEmpty: {
-    type: 'boolean',
-    optional: true,
-    default: defaultConfig.useCache
-  } as RuleBoolean,
+  retriesOnEmpty: {
+  type: 'number',
+  integer: true,
+  optional: true,
+  default: defaultConfig.retriesOnEmpty
+  } as RuleNumber,
   failAfterRetryCount: {
     type: 'boolean',
     optional: true,

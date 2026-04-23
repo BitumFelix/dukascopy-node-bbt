@@ -29,7 +29,7 @@ export interface ConfigBase {
   useCache?: boolean;
   cacheFolderPath?: string;
   retryCount?: number;
-  retryOnEmpty?: boolean;
+  retriesOnEmpty?: number;
   failAfterRetryCount?: boolean;
   pauseBetweenRetriesMs?: number;
 }
@@ -49,7 +49,7 @@ export const defaultConfig: DefaultConfig = {
   useCache: false,
   cacheFolderPath: '',
   retryCount: 0,
-  retryOnEmpty: false,
+  retriesOnEmpty: 0,
   failAfterRetryCount: true,
   pauseBetweenRetriesMs: 500
 };

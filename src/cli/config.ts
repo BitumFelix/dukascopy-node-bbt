@@ -50,11 +50,8 @@ const commanderSchema = program
   .option('-tz, --time-zone <value>', 'Timezone', '')
   .option('-r, --retries <value>', 'Number of retries for a failed artifact download', Number, 0)
   .option('-rp, --retry-pause <value>', 'Pause between retries in milliseconds', Number, 500)
-  .option(
-    '-re, --retry-on-empty',
-    'A flag indicating whether requests with successful but empty (0 Bytes) responses should be retried. If `retries` is `0` this parameter will be ignored',
-    false
-  )
+  .option('-roe, --retries-on-empty <value>', 
+  'Number of retries for requests which were successful but returned empty (0 Bytes) responses. Only applies to requests for days which are not Saturday, Sunday, or Friday after 20:00 GMT', Number, 0)  
   .option(
     '-fr, --no-fail-after-retries',
     'A flag indicating whether the process should fail after all retries have been exhausted. If `retries` is `0` this parameter will be ignored'
@@ -95,7 +92,7 @@ export function getConfigFromCliArgs(argv: NodeJS.Process['argv']) {
     cacheFolderPath: options.cachePath,
     retryCount: options.retries,
     failAfterRetryCount: options.failAfterRetries,
-    retryOnEmpty: options.retryOnEmpty,
+    retriesOnEmpty: options.retriesOnEmpty,
     pauseBetweenRetriesMs: options.retryPause,
     debug: options.debug,
     inline: options.inline,
